@@ -2,13 +2,14 @@
 •  60%  EMU Value
 •  40%  Rohstoffe (breit)
 Cooldown: 2 Handelstage gesperrt
+ℹ️ Kein neuer US-Handelstag seit 27.11. (Wochenende/Feiertag)
 
 Signale (1x-USD, Stand 27.11.):
 ```
 Asset     MoM  SMA Ziel
 Rohstoff +19%  -4%  40%
+EMU Val   +8%  -3%  60%
 Cash$     +7%  +1%   ok
-EMU Val   +6%  -3%  60%
 UST 7-10  -2%   0%    –
 Nasdaq   -24%  -9%    –
 EM Small -36% -12%    –

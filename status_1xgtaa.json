@@ -2,7 +2,7 @@
   "strategy": "1xGTAA (defensiv, ungehebelt)",
   "name": "1xGTAA",
   "key": "1xgtaa",
-  "updated": "2026-11-28T00:26:59.431140+01:00",
+  "updated": "2026-11-29T01:01:57.825829+01:00",
   "rebalance": "cooldown",
   "rebalanceLabel": "Cooldown-Modell (taeglich, 10-Handelstage-Freeze)",
   "asOf": "2026-11-27",
@@ -43,16 +43,16 @@
       "leverage": 1
     },
     "EM_SMALLCAP": {
-      "momentum": -0.356283,
+      "momentum": -0.356128,
       "trend": false,
-      "rankValue": -0.124114,
+      "rankValue": -0.12411,
       "display": "EM Small Caps",
       "leverage": 1
     },
     "EMU_VALUE": {
-      "momentum": 0.063902,
+      "momentum": 0.076387,
       "trend": false,
-      "rankValue": -0.030096,
+      "rankValue": -0.029741,
       "display": "EMU Value",
       "leverage": 1
     },
@@ -101,16 +101,16 @@
         0.4
       ],
       [
+        "EMU Val",
+        0.076387,
+        -0.029741,
+        0.6
+      ],
+      [
         "Cash$",
         0.068728,
         0.010325,
         0.0
-      ],
-      [
-        "EMU Val",
-        0.063902,
-        -0.030096,
-        0.6
       ],
       [
         "UST 7-10",
@@ -126,8 +126,8 @@
       ],
       [
         "EM Small",
-        -0.356283,
-        -0.124114,
+        -0.356128,
+        -0.12411,
         0.0
       ],
       [
