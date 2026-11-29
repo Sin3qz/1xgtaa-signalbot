@@ -2,7 +2,7 @@
 #  1xGTAA — defensiv, ungehebelt (7 Bausteine).  Cooldown-Modell (taegliche
 #  Entscheidung, 10-Handelstage-Freeze), Top-2 nach Momentum, 40/60-Tilt (P2-UEG).
 #  Cash-Fallback per Slot (Dual-Momentum): 40/0 o. 0/60, sonst Cash (strikt).
-#  Ab 01.12.2026: Trend SMA15 > SMA160 (Momentum unveraendert 1/3/6/12, Cooldown 10; bis 30.11.2026:
+#  Ab Schluss 27.11.2026: Trend SMA15 > SMA160 (Momentum unveraendert 1/3/6/12, Cooldown 10; bis 26.11.2026:
 #  SMA8/150; Stichtag in CFG['prev'], damit die Umstellung keine Umschichtung mitten im Monat ausloest).
 #  Begruendung (Dashboard-Repo studien/STUDIE.md, Nachtrag 28.11.2026): zwei Datenbasen. (1) Echte Bot-Assets
 #  09/2012-11/2026 (EMU Value vor 08/2022 mit MSCI EMU verkettet): 1/3/6/12 in 94 % der Paare vor 1/3/6/9 (Sharpe
@@ -46,7 +46,7 @@ ASSETS = {
 CFG = dict(mode="gtaa", rebalance="cooldown", cooldown_days=10,
            S=15, L=160, N=2, lookbacks=(1,3,6,12), trend_mode="smax",
            weights=[0.4, 0.6], fallback="slotgate", try_count=3,     # 40/60, Cash-Fallback 40/0 o. 0/60
-           prev=dict(until="2026-11-30", S=8, L=150, lookbacks=(1,3,6,12)))   # bis einschl. 30.11.2026 die alten Werte
+           prev=dict(until="2026-11-26", S=8, L=150, lookbacks=(1,3,6,12)))   # bis einschl. 26.11.2026 die alten Werte (Zustaende identisch)
 
 
 def cfg_for(day):
