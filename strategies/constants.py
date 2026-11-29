@@ -2,13 +2,16 @@
 #  1xGTAA — defensiv, ungehebelt (7 Bausteine).  Cooldown-Modell (taegliche
 #  Entscheidung, 10-Handelstage-Freeze), Top-2 nach Momentum, 40/60-Tilt (P2-UEG).
 #  Cash-Fallback per Slot (Dual-Momentum): 40/0 o. 0/60, sonst Cash (strikt).
-#  Ab Schluss 27.11.2026: Trend SMA15 > SMA160 (Momentum unveraendert 1/3/6/12, Cooldown 10; bis 26.11.2026:
-#  SMA8/150; Stichtag in CFG['prev'], damit die Umstellung keine Umschichtung mitten im Monat ausloest).
-#  Begruendung (Dashboard-Repo studien/STUDIE.md, Nachtrag 28.11.2026): zwei Datenbasen. (1) Echte Bot-Assets
-#  09/2012-11/2026 (EMU Value vor 08/2022 mit MSCI EMU verkettet): 1/3/6/12 in 94 % der Paare vor 1/3/6/9 (Sharpe
-#  1,12 vs. 0,97) -> Momentum 1/3/6/12; Minimax-Regret ueber drei Teilzeitraeume am kleinsten bei kurz 12-16 x lang
-#  150-190. (2) Ersatzindizes 1995-2026 (MSCI EMU/EM statt EMU Value/EM Small Caps): Plateau kurz 13-27 x lang 130-180.
-#  Schnittmenge kurz 13-16 x lang 150-170 -> Mitte SMA15 / SMA160. Cooldown: Plateau 8-12 -> 10.
+#  Ab Schluss 27.11.2026: Trend SMA10 > SMA170 (Momentum 1/3/6/12, Cooldown 10; bis 26.11.2026: SMA8/150; Stichtag in
+#  CFG['prev'], damit die Umstellung keine Umschichtung mitten im Monat ausloest).
+#  Festlegung 29.11.2026 (unabhaengige Neuberechnung, Dashboard-Repo studien/STUDIE.md, Abschnitt "Festlegung 29.11.2026"):
+#  zwei Datenbasen gleich gewichtet: Ersatzindizes 1996-2026 (MSCI EM, MSCI EMU, GSCI) und echte Bot-ETFs 2013-2026
+#  (EMU Value vor 08/2022 mit MSCI EMU verkettet). Eine Regel fuer alle Strategien: Bereichsmittel der Nachbarschaft,
+#  Plateau = alle Werte innerhalb 0,01 Sharpe vom besten, gewaehlt wird die Plateau-Mitte.
+#  Plateau SMA kurz 5-20 x lang 150-200, Schwerpunkt 11 / 170 -> SMA10 / SMA170.
+#  Momentum: 3/6/12 gewinnt auf den Ersatzindizes, 1/3/6/12 auf den echten ETFs (Gleichstand); bei Gleichstand entscheidet
+#  die schwaechste Marktphase -> 1/3/6/12. Cooldown 10 als einziger Wert im Plateau (Sharpe 0,906; 15: 0,877; 8: 0,847).
+#  Kuenftige Aenderungen muessen statistisch besser sein.
 #  Kein Look-Ahead.
 #  Verifiziert (v6-Engine, SMA8/150, 40/60, Slot-Cash-Fallback): CAGR 16.0 / Sortino 1.25 / MaxDD -18.2.
 #  Single Source of Truth (B4/B11): Anzeigen leiten sich aus diesen Werten ab.
@@ -44,7 +47,7 @@ ASSETS = {
                      isin="LU0321465469"),
 }
 CFG = dict(mode="gtaa", rebalance="cooldown", cooldown_days=10,
-           S=15, L=160, N=2, lookbacks=(1,3,6,12), trend_mode="smax",
+           S=10, L=170, N=2, lookbacks=(1,3,6,12), trend_mode="smax",
            weights=[0.4, 0.6], fallback="slotgate", try_count=3,     # 40/60, Cash-Fallback 40/0 o. 0/60
            prev=dict(until="2026-11-26", S=8, L=150, lookbacks=(1,3,6,12)))   # bis einschl. 26.11.2026 die alten Werte (Zustaende identisch)
 
