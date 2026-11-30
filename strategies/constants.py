@@ -2,7 +2,7 @@
 #  1xGTAA — defensiv, ungehebelt (7 Bausteine).  Cooldown-Modell (taegliche
 #  Entscheidung, 10-Handelstage-Freeze), Top-2 nach Momentum, 40/60-Tilt (P2-UEG).
 #  Cash-Fallback per Slot (Dual-Momentum): 40/0 o. 0/60, sonst Cash (strikt).
-#  Ab Schluss 27.11.2026: Trend SMA10 > SMA165 (Momentum 1/3/6/12, Cooldown 10; bis 26.11.2026: SMA8/150; Stichtag in
+#  Ab Schluss 27.11.2026: Trend SMA10 > SMA155 (Momentum 1/3/6/12, Cooldown 10; bis 26.11.2026: SMA8/150; Stichtag in
 #  CFG['prev'], damit die Umstellung keine Umschichtung mitten im Monat ausloest).
 #  Festlegung 29.11.2026 (unabhaengige Neuberechnung, Dashboard-Repo studien/STUDIE.md, Abschnitt "Festlegung 29.11.2026"):
 #  zwei Datenbasen gleich gewichtet: Ersatzindizes 1996-2026 (MSCI EM, MSCI EMU, GSCI) und echte Bot-ETFs 2013-2026
@@ -17,7 +17,10 @@
 #  Gemeinsame Rundung (30.11.2026): kurz und lang nicht einzeln runden (13,5 -> 15 und 166,9 -> 165 laege mit 27 % deutlich
 #  seltener im Plateau), sondern den Punkt waehlen, der in den meisten Bootstrap-Ziehungen (300) im Plateau liegt. Die Flaeche
 #  faellt zu groesseren kurzen SMAs schneller ab: kurz 8-12 x lang 160-165 je 38-41 %, 13: 34-35 %, 15-16: 26-29 %.
-#  Auf dem 5er-Raster: 10/165 (38 %, geglaettet 0,8975 = hoechster Wert) -> SMA10 / SMA165.
+#  Profil des langen SMA bei kurz 10 (Anteil im Plateau): 140 16 % | 150 40 % | 155 42 % | 160 39 % | 165 38 % | 170 31 % |
+#  180 23 % | 190-205 9-12 % | 215-220 29-30 % (zweiter, schwaecherer Huegel; deshalb wirkt das Plateau 142-226 so breit).
+#  Gepaarter Bootstrap (400 Ziehungen): 10/155 gegen 10/170 +15,5 Pp. (z 6,1), gegen 15/160 +16 Pp. (z 5,6), gegen 10/165
+#  gleichauf (z 0,4). 10/155 ist die Mitte der robusten Spitze 150-165 -> SMA10 / SMA155.
 #  Momentum: 3/6/12 gewinnt auf den Ersatzindizes, 1/3/6/12 auf den echten ETFs (Gleichstand); bei Gleichstand entscheidet
 #  die schwaechste Marktphase -> 1/3/6/12. Cooldown 10 als einziger Wert im Plateau (Sharpe 0,906; 15: 0,877; 8: 0,847).
 #  Kuenftige Aenderungen muessen statistisch besser sein.
@@ -56,7 +59,7 @@ ASSETS = {
                      isin="LU0321465469"),
 }
 CFG = dict(mode="gtaa", rebalance="cooldown", cooldown_days=10,
-           S=10, L=165, N=2, lookbacks=(1,3,6,12), trend_mode="smax",
+           S=10, L=155, N=2, lookbacks=(1,3,6,12), trend_mode="smax",
            weights=[0.4, 0.6], fallback="slotgate", try_count=3,     # 40/60, Cash-Fallback 40/0 o. 0/60
            prev=dict(until="2026-11-26", S=8, L=150, lookbacks=(1,3,6,12)))   # bis einschl. 26.11.2026 die alten Werte (Zustaende identisch)
 
