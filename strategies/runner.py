@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 1xGTAA — LIVE-Runner. Strategie-Parameter und -Berechnung UNVERAENDERT (gtaa_botcore.py,
-constants.py: Top-2, SMA_S > SMA_L aus CFG (ab Schluss 27.11.2026: SMA10 > SMA155; bis 26.11. SMA8/150 – cfg_for), Momentum aus CFG['lookbacks'], 40/60, Slot-Cash-Fallback, 10-Tage-Freeze).
+constants.py: Top-2, SMA_S > SMA_L aus CFG (ab Schluss 27.11.2026: SMA10 > SMA160; bis 26.11. SMA8/150 – cfg_for), Momentum aus CFG['lookbacks'], 40/60, Slot-Cash-Fallback, 10-Tage-Freeze).
 
 Geaendert (29.09.2026):
   * ntfy nur bei tatsaechlichem Handel, Vergleich mit der zuletzt GEMELDETEN Allokation
