@@ -2,7 +2,7 @@
 #  1xGTAA — defensiv, ungehebelt (7 Bausteine).  Cooldown-Modell (taegliche
 #  Entscheidung, 10-Handelstage-Freeze), Top-2 nach Momentum, 40/60-Tilt (P2-UEG).
 #  Cash-Fallback per Slot (Dual-Momentum): 40/0 o. 0/60, sonst Cash (strikt).
-#  Ab Schluss 27.11.2026: Trend SMA13 > SMA167 (Momentum 1/3/6/12, Cooldown 10; bis 26.11.2026: SMA8/150; Stichtag in
+#  Ab Schluss 27.11.2026: Trend SMA10 > SMA165 (Momentum 1/3/6/12, Cooldown 10; bis 26.11.2026: SMA8/150; Stichtag in
 #  CFG['prev'], damit die Umstellung keine Umschichtung mitten im Monat ausloest).
 #  Festlegung 29.11.2026 (unabhaengige Neuberechnung, Dashboard-Repo studien/STUDIE.md, Abschnitt "Festlegung 29.11.2026"):
 #  zwei Datenbasen gleich gewichtet: Ersatzindizes 1996-2026 (MSCI EM, MSCI EMU, GSCI) und echte Bot-ETFs 2013-2026
@@ -10,10 +10,14 @@
 #  Plateau = alle Werte innerhalb 0,01 Sharpe vom besten, gewaehlt wird die Plateau-Mitte.
 #  Plateau SMA kurz 5-20 x lang 150-200, Schwerpunkt 11 / 170 (grobes, ungleichmaessiges Raster; damals 10/170).
 #  Feinraster 30.11.2026 (kurz 1-30 in 1er-, lang 110-270 in 4er-Schritten, frische Daten, beide Datenbasen): Plateau
-#  kurz 6-24 x lang 142-226 (ganz im Inneren des Suchbereichs), Mitte 13,49 / 166,94 -> ganzzahlig SMA13 / SMA167;
+#  kurz 6-24 x lang 142-226 (ganz im Inneren des Suchbereichs), Mitte 13,49 / 166,94 (ganzzahlig 13/167; gewaehlt aber gemeinsam gerundet, s. u.);
 #  Bootstrap-Median 13,7 / 166,3. Das grobe Raster (5, 8, 10, 12, 15, 18, 20, 25, 30) lag unten dichter und zog die Mitte
 #  nach unten. Permutationstest p = 0,005 (echter Vorteil); CSCV-PBO der Punktwahl 0,22-0,92 (genaue Laenge nicht
 #  bestimmbar) -> Plateau-Mitte nehmen und einfrieren.
+#  Gemeinsame Rundung (30.11.2026): kurz und lang nicht einzeln runden (13,5 -> 15 und 166,9 -> 165 laege mit 27 % deutlich
+#  seltener im Plateau), sondern den Punkt waehlen, der in den meisten Bootstrap-Ziehungen (300) im Plateau liegt. Die Flaeche
+#  faellt zu groesseren kurzen SMAs schneller ab: kurz 8-12 x lang 160-165 je 38-41 %, 13: 34-35 %, 15-16: 26-29 %.
+#  Auf dem 5er-Raster: 10/165 (38 %, geglaettet 0,8975 = hoechster Wert) -> SMA10 / SMA165.
 #  Momentum: 3/6/12 gewinnt auf den Ersatzindizes, 1/3/6/12 auf den echten ETFs (Gleichstand); bei Gleichstand entscheidet
 #  die schwaechste Marktphase -> 1/3/6/12. Cooldown 10 als einziger Wert im Plateau (Sharpe 0,906; 15: 0,877; 8: 0,847).
 #  Kuenftige Aenderungen muessen statistisch besser sein.
@@ -52,7 +56,7 @@ ASSETS = {
                      isin="LU0321465469"),
 }
 CFG = dict(mode="gtaa", rebalance="cooldown", cooldown_days=10,
-           S=13, L=167, N=2, lookbacks=(1,3,6,12), trend_mode="smax",
+           S=10, L=165, N=2, lookbacks=(1,3,6,12), trend_mode="smax",
            weights=[0.4, 0.6], fallback="slotgate", try_count=3,     # 40/60, Cash-Fallback 40/0 o. 0/60
            prev=dict(until="2026-11-26", S=8, L=150, lookbacks=(1,3,6,12)))   # bis einschl. 26.11.2026 die alten Werte (Zustaende identisch)
 
