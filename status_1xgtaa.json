@@ -2,15 +2,13 @@
   "strategy": "1xGTAA (defensiv, ungehebelt)",
   "name": "1xGTAA",
   "key": "1xgtaa",
-  "updated": "2026-12-02T00:58:36.391418+01:00",
+  "updated": "2026-12-02T04:34:10.252401+01:00",
   "rebalance": "cooldown",
   "rebalanceLabel": "Cooldown-Modell (taeglich, 10-Handelstage-Freeze)",
   "asOf": "2026-12-01",
   "needsRetry": false,
-  "refreshLater": true,
-  "dataWarnings": [
-    "EMU Val: Xetra-Schluss 01.12.2026 noch nicht bei Yahoo (letzter 30.11.2026) – späterer Lauf rechnet nach"
-  ],
+  "refreshLater": false,
+  "dataWarnings": [],
   "changedToday": false,
   "changeType": null,
   "cooldown": 0,
@@ -52,9 +50,9 @@
       "leverage": 1
     },
     "EMU_VALUE": {
-      "momentum": 0.059364,
+      "momentum": 0.088617,
       "trend": false,
-      "rankValue": -0.026356,
+      "rankValue": -0.025693,
       "display": "EMU Value",
       "leverage": 1
     },
@@ -104,8 +102,8 @@
       ],
       [
         "EMU Val",
-        0.059364,
-        -0.026356,
+        0.088617,
+        -0.025693,
         0.6
       ],
       [
@@ -762,7 +760,7 @@
       "fresh": true
     },
     "EMU_VALUE": {
-      "last": "2026-11-30",
+      "last": "2026-12-01",
       "fresh": true
     },
     "BONDS_7_10": {
