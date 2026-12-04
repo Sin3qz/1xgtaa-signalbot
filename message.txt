@@ -1,20 +1,17 @@
-🔴 SELL — raus in Cash
-(Signal: Schluss 02.12.2026, handeln am 03.12.2026)
-
 📊 1xGTAA (defensiv, ungehebelt)
 💵 CASH — 100 % nicht investiert
-Cooldown: 10 Handelstage gesperrt
+Cooldown: 9 Handelstage gesperrt
 
-Signale (1x-USD, Stand 02.12.):
+Signale (1x-USD, Stand 03.12.):
 ```
 Asset     MoM  SMA Ziel
-Rohstoff +22%  -3%    –
-EMU Val  +13%  -3%    –
+Rohstoff +21%  -3%    –
+EMU Val   +8%  -3%    –
 Cash$     +5%  +1%   ok
 UST 7-10  -8%   0%    –
-Nasdaq   -10%  -8%    –
-EM Small -23% -11%    –
-Gold     -56% -15%    –
+Nasdaq    -9%  -8%    –
+EM Small -17% -11%    –
+Gold     -49% -15%    –
 ```
 MoM = Summe 1/3/6/12 M · SMA = SMA10/SMA160
 ok = qualifiziert, – = raus
