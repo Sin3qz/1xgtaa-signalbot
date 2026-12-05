@@ -2,13 +2,20 @@
   "strategy": "1xGTAA (defensiv, ungehebelt)",
   "name": "1xGTAA",
   "key": "1xgtaa",
-  "updated": "2026-12-04T07:01:38.779531+01:00",
+  "updated": "2026-12-05T03:23:34.033276+01:00",
   "rebalance": "cooldown",
   "rebalanceLabel": "Cooldown-Modell (taeglich, 10-Handelstage-Freeze)",
   "asOf": "2026-12-03",
-  "needsRetry": false,
+  "needsRetry": true,
   "refreshLater": false,
-  "dataWarnings": [],
+  "dataWarnings": [
+    "Cash$ (BIL): letzter Kurs 03.12.2026 (erwartet 04.12.2026)",
+    "EM Small (EEMS): letzter Kurs 03.12.2026 (erwartet 04.12.2026)",
+    "Gold (GLD): letzter Kurs 03.12.2026 (erwartet 04.12.2026)",
+    "Nasdaq (QQQ): letzter Kurs 03.12.2026 (erwartet 04.12.2026)",
+    "Rohstoff (DBC): letzter Kurs 03.12.2026 (erwartet 04.12.2026)",
+    "UST 7-10 (IEF): letzter Kurs 03.12.2026 (erwartet 04.12.2026)"
+  ],
   "changedToday": false,
   "changeType": null,
   "cooldown": 9,
@@ -745,34 +752,34 @@
   "freshness": {
     "NASDAQ100": {
       "last": "2026-12-03",
-      "fresh": true
+      "fresh": false
     },
     "EM_SMALLCAP": {
       "last": "2026-12-03",
-      "fresh": true
+      "fresh": false
     },
     "EMU_VALUE": {
-      "last": "2026-12-03",
+      "last": "2026-12-04",
       "fresh": true
     },
     "BONDS_7_10": {
       "last": "2026-12-03",
-      "fresh": true
+      "fresh": false
     },
     "GOLD": {
       "last": "2026-12-03",
-      "fresh": true
+      "fresh": false
     },
     "COMMODITIES": {
       "last": "2026-12-03",
-      "fresh": true
+      "fresh": false
     },
     "CASH_USD": {
       "last": "2026-12-03",
-      "fresh": true
+      "fresh": false
     },
     "EURUSD=X": {
-      "last": "2026-12-03",
+      "last": "2026-12-04",
       "fresh": true
     }
   },
