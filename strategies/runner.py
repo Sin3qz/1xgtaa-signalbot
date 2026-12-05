@@ -27,7 +27,7 @@ HISTORY_FILE = f"history_{STRAT_KEY}.txt"
 ASSET_LIST = list(ASSETS.keys())
 PENDING_STATE = {}
 SHORT = {"NASDAQ100": "Nasdaq", "EM_SMALLCAP": "EM Small", "EMU_VALUE": "EMU Val", "BONDS_7_10": "UST 7-10",
-         "GOLD": "Gold", "COMMODITIES": "Rohstoff", "CASH_USD": "Cash$"}
+         "GOLD": "Gold", "COMMODITIES": "Rohstoff", "CASH_USD": "Geldm."}
 
 
 def mark_error(e):

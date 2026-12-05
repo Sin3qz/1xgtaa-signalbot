@@ -59,9 +59,15 @@ ASSETS = {
  "COMMODITIES": dict(ticker="DBC",  leverage=1, display="Rohstoffe (breit)",
                      product="WisdomTree Enhanced Commodity UCITS USD Acc (Xetra WTIC; Roll-Optimierung wie DBC)",
                      isin="IE00BYMLZY74"),
- "CASH_USD":    dict(ticker="BIL",  leverage=1, display="Cash / Geldmarkt",
-                     product="Xtrackers II USD Overnight Rate Swap 1C (Xetra XFFE; USD-Geldmarkt wie BIL)",
-                     isin="LU0321465469"),
+ # Geldmarkt-Baustein = Huerde in der Rangliste (Dual Momentum): Signal BIL (US-T-Bills, USD wie alle anderen Signale,
+ # absolute Momentum gegen den risikolosen Zins derselben Waehrung). Gehalten wird – wie fuer leere Plaetze – der
+ # EUR-Geldmarkt-ETF XEON (ab 30.11.2026; vorher USD-Geldmarkt XFFE): fuer einen Euro-Anleger ist Cash nur in Euro
+ # risikolos (USD-Geldmarkt = Dollar-Position, ~9 % Wechselkurs-Vola p. a.). Backtest 12/2014-11/2026 in EUR (Bot-Code,
+ # echte Produkte): Signal BIL + XEON Sharpe 1,179 vs. USD-Geldmarkt 1,158 vs. Signal XEON 1,138 vs. ohne Huerde 1,131
+ # (alle Unterschiede nicht signifikant; Signal XEON wirkt kaum, da der EUR-Zins 2015-2022 negativ war).
+ "CASH_USD":    dict(ticker="BIL",  leverage=1, display="Geldmarkt",
+                     product="Xtrackers II EUR Overnight Rate Swap UCITS ETF 1C (Xetra XEON; Euro-Geldmarkt, Signal BIL)",
+                     isin="LU0290358497"),
 }
 CFG = dict(mode="gtaa", rebalance="cooldown", cooldown_days=10,
            S=10, L=160, N=2, lookbacks=(1,3,6,12), trend_mode="smax",
