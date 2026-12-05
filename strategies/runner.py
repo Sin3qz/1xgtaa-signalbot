@@ -110,13 +110,13 @@ def _load_closes(fetch=_fetch):
 # ==========================================================================
 def _alloc_lines(alloc):
     if not alloc:
-        return ["💵 CASH — 100 % nicht investiert"]
+        return [f"💵 CASH — 100 % im Euro-Geldmarkt-ETF XEON ({ASSETS['CASH_USD']['isin']})"]
     lines, tot = [], 0.0
     for a, w in sorted(alloc.items(), key=lambda kv: -kv[1]):
         tot += w
         lines.append(f"• {U.w0(w):>4}  {ASSETS[a]['display']}")
     if 1 - tot > 0.005:
-        lines.append(f"• {U.w0(1 - tot):>4}  Cash (Fallback)")
+        lines.append(f"• {U.w0(1 - tot):>4}  Cash → Geldmarkt-ETF XEON (Fallback)")
     return lines
 
 
@@ -139,6 +139,11 @@ def _lead(alloc, ind, k):
     return max(alloc, key=lambda a: ind["mom"][a].iloc[k] if pd.notna(ind["mom"][a].iloc[k]) else -1e9)
 
 
+def _risk_part(sig):
+    """Signatur ohne Geldmarkt/Cash: Geldmarkt-Baustein und leere Plaetze liegen beide in XEON."""
+    return "|".join(x for x in str(sig).split("|") if x and not x.startswith("CASH"))
+
+
 def _change_type(prev, cur):
     if prev == cur:
         return None
@@ -156,6 +161,8 @@ def _messages(c):
                "SWITCH": "🔄 UMSCHICHTUNG — neue Allokation"}[c["signal"]],
               (f"(verspätet; Signal: Schluss {U.de(c['change_date'])}, regulär {U.de(c['trade'])} — heute {U.de(c['today'])} handeln)"
                if c["late"] else f"(Signal: Schluss {U.de(c['change_date'])}, handeln am {U.de(c['trade'])})"), ""]
+        if c.get("mm_only"):
+            L[-1:-1] = ["ℹ️ Nur Geldmarkt-Baustein ↔ Cash: beides liegt in XEON — kein Handel nötig (Cooldown läuft trotzdem)."]
     elif c["pending"]:
         L += [f"⏳ Wechsel erkannt (Signal: Schluss {U.de(c['change_date'])}) — handeln am {U.de(c['pending'])}; "
               f"ntfy kommt an diesem Handelstag.", ""]
@@ -241,7 +248,7 @@ def run_strategy(closes=None, raw=None, write_files=True):
     today = U.berlin_today()
     trade_c = U.next_session_after(change_date)            # regulaerer Handelstag des juengsten Wechsels
     state = U.load_json(NOTIFY_FILE)
-    signal, late, pending = None, False, None
+    signal, late, pending, mm_only = None, False, None, False
     if not state.get("lastSignature"):
         # Erststart (oder Zustand verloren): Ist der juengste Wechsel noch nicht gehandelt (Handelstag heute oder
         # spaeter), wird mit der Allokation VOR dem Wechsel gestartet -> die Meldung geht normal raus.
@@ -255,6 +262,7 @@ def run_strategy(closes=None, raw=None, write_files=True):
         # Fehlt der Xetra-Schluss (EMU Value), ist der Wechsel vorlaeufig: erst nach dem Nachrechnen melden
         if U.ntfy_allowed(today) and today >= trade_c and not refresh_later:
             signal = _change_type(state["lastSignature"], cur)
+            mm_only = _risk_part(state["lastSignature"]) == _risk_part(cur)
             late = today > trade_c
             state.update(lastSignature=cur, since=change_date.isoformat(), sentOn=today.isoformat())
             PENDING_STATE.clear(); PENDING_STATE.update(state)
@@ -262,7 +270,7 @@ def run_strategy(closes=None, raw=None, write_files=True):
             pending = trade_c if (trade_c and trade_c >= today) else U.next_session_after(today)
 
     ctx = dict(signal=signal, alloc=allocs[-1], cd=int(cds[-1]), ind=ind, i=i, asof=idx[i].date(),
-               change_date=change_date, trade=trade_c, late=late, today=today, pending=pending, stale=stale, warns=warns, prelim=refresh_later,
+               change_date=change_date, trade=trade_c, late=late, mm_only=mm_only, today=today, pending=pending, stale=stale, warns=warns, prelim=refresh_later,
                no_new_day=(not stale) and idx[i].date() < U.berlin_yesterday())
     ntfy_text, disc_text = _messages(ctx)
 
@@ -279,7 +287,8 @@ def run_strategy(closes=None, raw=None, write_files=True):
         "allocation": [{"asset": a, "display": ASSETS[a]["display"], "weight": round(w, 4), "leverage": ASSETS[a]["leverage"],
                         "product": ASSETS[a]["product"], "isin": ASSETS[a].get("isin", "")}
                        for a, w in sorted(allocs[-1].items(), key=lambda kv: -kv[1])] or
-                      [{"asset": "CASH", "display": "Cash", "weight": 1.0, "leverage": 1, "product": "—", "isin": ""}],
+                      [{"asset": "CASH", "display": "Cash", "weight": 1.0, "leverage": 1,
+                        "product": ASSETS["CASH_USD"]["product"], "isin": ASSETS["CASH_USD"].get("isin", "")}],
         "signals": {a: {"momentum": U.num(ind["mom"][a].iloc[i]),
                         "trend": bool(ind["trend"][a].iloc[i]) if pd.notna(ind["trend"][a].iloc[i]) else None,
                         "rankValue": U.num(ind["rank_val"][a].iloc[i]), "display": ASSETS[a]["display"],
