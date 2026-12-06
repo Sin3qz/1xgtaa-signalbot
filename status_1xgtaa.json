@@ -2,7 +2,7 @@
   "strategy": "1xGTAA (defensiv, ungehebelt)",
   "name": "1xGTAA",
   "key": "1xgtaa",
-  "updated": "2026-12-05T06:31:22.461292+01:00",
+  "updated": "2026-12-06T01:34:35.930628+01:00",
   "rebalance": "cooldown",
   "rebalanceLabel": "Cooldown-Modell (taeglich, 10-Handelstage-Freeze)",
   "asOf": "2026-12-04",
@@ -22,8 +22,8 @@
       "display": "Cash",
       "weight": 1.0,
       "leverage": 1,
-      "product": "—",
-      "isin": ""
+      "product": "Xtrackers II EUR Overnight Rate Swap UCITS ETF 1C (Xetra XEON; Euro-Geldmarkt, Signal BIL)",
+      "isin": "LU0290358497"
     }
   ],
   "signals": {
@@ -73,7 +73,7 @@
       "momentum": 0.055213,
       "trend": true,
       "rankValue": 0.009756,
-      "display": "Cash / Geldmarkt",
+      "display": "Geldmarkt",
       "leverage": 1
     }
   },
@@ -93,7 +93,7 @@
         0.0
       ],
       [
-        "Cash$",
+        "Geldm.",
         0.055213,
         0.009756,
         0.0

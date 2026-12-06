@@ -1,12 +1,13 @@
 📊 1xGTAA (defensiv, ungehebelt)
-💵 CASH — 100 % nicht investiert
+💵 CASH — 100 % im Euro-Geldmarkt-ETF XEON (LU0290358497)
 Cooldown: 8 Handelstage gesperrt
+ℹ️ Kein neuer US-Handelstag seit 04.12. (Wochenende/Feiertag)
 
 Signale (1x-USD, Stand 04.12.):
 ```
 Asset     MoM  SMA Ziel
 Rohstoff +23%  -3%    –
-Cash$     +6%  +1%   ok
+Geldm.    +6%  +1%   ok
 EMU Val   +4%  -2%    –
 UST 7-10  -6%   0%    –
 Nasdaq   -16%  -8%    –
