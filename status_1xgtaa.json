@@ -2,7 +2,7 @@
   "strategy": "1xGTAA (defensiv, ungehebelt)",
   "name": "1xGTAA",
   "key": "1xgtaa",
-  "updated": "2026-12-12T00:55:51.046936+01:00",
+  "updated": "2026-12-13T01:33:12.146505+01:00",
   "rebalance": "cooldown",
   "rebalanceLabel": "Cooldown-Modell (taeglich, 10-Handelstage-Freeze)",
   "asOf": "2026-12-11",
@@ -28,7 +28,7 @@
   ],
   "signals": {
     "NASDAQ100": {
-      "momentum": -0.252577,
+      "momentum": -0.252578,
       "trend": false,
       "rankValue": -0.072538,
       "display": "Nasdaq 100",
@@ -42,9 +42,9 @@
       "leverage": 1
     },
     "EMU_VALUE": {
-      "momentum": -0.085704,
+      "momentum": -0.096236,
       "trend": false,
-      "rankValue": -0.017089,
+      "rankValue": -0.017331,
       "display": "EMU Value",
       "leverage": 1
     },
@@ -106,13 +106,13 @@
       ],
       [
         "EMU Val",
-        -0.085704,
-        -0.017089,
+        -0.096236,
+        -0.017331,
         0.0
       ],
       [
         "Nasdaq",
-        -0.252577,
+        -0.252578,
         -0.072538,
         0.0
       ],
