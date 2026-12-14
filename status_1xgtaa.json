@@ -2,7 +2,7 @@
   "strategy": "1xGTAA (defensiv, ungehebelt)",
   "name": "1xGTAA",
   "key": "1xgtaa",
-  "updated": "2026-12-13T01:33:12.146505+01:00",
+  "updated": "2026-12-14T01:09:03.279856+01:00",
   "rebalance": "cooldown",
   "rebalanceLabel": "Cooldown-Modell (taeglich, 10-Handelstage-Freeze)",
   "asOf": "2026-12-11",
@@ -28,7 +28,7 @@
   ],
   "signals": {
     "NASDAQ100": {
-      "momentum": -0.252578,
+      "momentum": -0.252577,
       "trend": false,
       "rankValue": -0.072538,
       "display": "Nasdaq 100",
@@ -112,7 +112,7 @@
       ],
       [
         "Nasdaq",
-        -0.252578,
+        -0.252577,
         -0.072538,
         0.0
       ],
