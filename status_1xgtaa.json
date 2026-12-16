@@ -2,13 +2,20 @@
   "strategy": "1xGTAA (defensiv, ungehebelt)",
   "name": "1xGTAA",
   "key": "1xgtaa",
-  "updated": "2026-12-15T03:42:55.950923+01:00",
+  "updated": "2026-12-16T03:19:53.427602+01:00",
   "rebalance": "cooldown",
   "rebalanceLabel": "Cooldown-Modell (taeglich, 10-Handelstage-Freeze)",
   "asOf": "2026-12-14",
-  "needsRetry": false,
+  "needsRetry": true,
   "refreshLater": false,
-  "dataWarnings": [],
+  "dataWarnings": [
+    "EM Small (EEMS): letzter Kurs 14.12.2026 (erwartet 15.12.2026)",
+    "Geldm. (BIL): letzter Kurs 14.12.2026 (erwartet 15.12.2026)",
+    "Gold (GLD): letzter Kurs 14.12.2026 (erwartet 15.12.2026)",
+    "Nasdaq (QQQ): letzter Kurs 14.12.2026 (erwartet 15.12.2026)",
+    "Rohstoff (DBC): letzter Kurs 14.12.2026 (erwartet 15.12.2026)",
+    "UST 7-10 (IEF): letzter Kurs 14.12.2026 (erwartet 15.12.2026)"
+  ],
   "changedToday": false,
   "changeType": null,
   "cooldown": 2,
@@ -70,7 +77,7 @@
       "leverage": 1
     },
     "CASH_USD": {
-      "momentum": 0.068951,
+      "momentum": 0.06895,
       "trend": true,
       "rankValue": 0.011091,
       "display": "Geldmarkt",
@@ -88,7 +95,7 @@
     "rows": [
       [
         "Geldm.",
-        0.068951,
+        0.06895,
         0.011091,
         0.0
       ],
@@ -745,34 +752,34 @@
   "freshness": {
     "NASDAQ100": {
       "last": "2026-12-14",
-      "fresh": true
+      "fresh": false
     },
     "EM_SMALLCAP": {
       "last": "2026-12-14",
-      "fresh": true
+      "fresh": false
     },
     "EMU_VALUE": {
-      "last": "2026-12-14",
+      "last": "2026-12-15",
       "fresh": true
     },
     "BONDS_7_10": {
       "last": "2026-12-14",
-      "fresh": true
+      "fresh": false
     },
     "GOLD": {
       "last": "2026-12-14",
-      "fresh": true
+      "fresh": false
     },
     "COMMODITIES": {
       "last": "2026-12-14",
-      "fresh": true
+      "fresh": false
     },
     "CASH_USD": {
       "last": "2026-12-14",
-      "fresh": true
+      "fresh": false
     },
     "EURUSD=X": {
-      "last": "2026-12-14",
+      "last": "2026-12-15",
       "fresh": true
     }
   },
