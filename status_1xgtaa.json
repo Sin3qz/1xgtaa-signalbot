@@ -2,15 +2,14 @@
   "strategy": "1xGTAA (defensiv, ungehebelt)",
   "name": "1xGTAA",
   "key": "1xgtaa",
-  "updated": "2026-12-16T09:23:35.501461+01:00",
+  "updated": "2026-12-16T10:50:49.322979+01:00",
   "rebalance": "cooldown",
   "rebalanceLabel": "Cooldown-Modell (taeglich, 10-Handelstage-Freeze)",
   "asOf": "2026-12-14",
   "needsRetry": true,
-  "refreshLater": true,
+  "refreshLater": false,
   "dataWarnings": [
     "EM Small (EEMS): letzter Kurs 14.12.2026 (erwartet 15.12.2026)",
-    "EMU Val: Xetra-Schluss 15.12.2026 noch nicht bei Yahoo (letzter 14.12.2026) – späterer Lauf rechnet nach",
     "Geldm. (BIL): letzter Kurs 14.12.2026 (erwartet 15.12.2026)",
     "Gold (GLD): letzter Kurs 14.12.2026 (erwartet 15.12.2026)",
     "Nasdaq (QQQ): letzter Kurs 14.12.2026 (erwartet 15.12.2026)",
@@ -760,7 +759,7 @@
       "fresh": false
     },
     "EMU_VALUE": {
-      "last": "2026-12-14",
+      "last": "2026-12-15",
       "fresh": true
     },
     "BONDS_7_10": {

@@ -20,10 +20,10 @@ ok = qualifiziert, – = raus
 
 ⚠️ Datenprüfung:
 • EM Small (EEMS): letzter Kurs 14.12.2026 (erwartet 15.12.2026)
-• EMU Val: Xetra-Schluss 15.12.2026 noch nicht bei Yahoo (letzter 14.12.2026) – späterer Lauf rechnet nach
 • Geldm. (BIL): letzter Kurs 14.12.2026 (erwartet 15.12.2026)
 • Gold (GLD): letzter Kurs 14.12.2026 (erwartet 15.12.2026)
 • Nasdaq (QQQ): letzter Kurs 14.12.2026 (erwartet 15.12.2026)
 • Rohstoff (DBC): letzter Kurs 14.12.2026 (erwartet 15.12.2026)
+• UST 7-10 (IEF): letzter Kurs 14.12.2026 (erwartet 15.12.2026)
 
 Rotationsstrategie, monatl.-aehnlicher Umschlag. KEINE ANLAGEBERATUNG.
