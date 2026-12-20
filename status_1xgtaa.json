@@ -2,7 +2,7 @@
   "strategy": "1xGTAA (defensiv, ungehebelt)",
   "name": "1xGTAA",
   "key": "1xgtaa",
-  "updated": "2026-12-19T06:31:36.807481+01:00",
+  "updated": "2026-12-20T11:54:41.409555+01:00",
   "rebalance": "cooldown",
   "rebalanceLabel": "Cooldown-Modell (taeglich, 10-Handelstage-Freeze)",
   "asOf": "2026-12-18",
@@ -70,7 +70,7 @@
       "leverage": 1
     },
     "CASH_USD": {
-      "momentum": 0.068506,
+      "momentum": 0.068507,
       "trend": true,
       "rankValue": 0.01111,
       "display": "Geldmarkt",
@@ -94,7 +94,7 @@
       ],
       [
         "Geldm.",
-        0.068506,
+        0.068507,
         0.01111,
         0.6
       ],
@@ -772,7 +772,7 @@
       "fresh": true
     },
     "EURUSD=X": {
-      "last": "2026-12-18",
+      "last": "2026-12-19",
       "fresh": true
     }
   },

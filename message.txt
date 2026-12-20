@@ -2,6 +2,7 @@
 •  60%  Geldmarkt
 •  40%  Cash → Geldmarkt-ETF XEON (Fallback)
 Cooldown: 9 Handelstage gesperrt
+ℹ️ Kein neuer US-Handelstag seit 18.12. (Wochenende/Feiertag)
 
 Signale (1x-USD, Stand 18.12.):
 ```
