@@ -2,13 +2,15 @@
   "strategy": "1xGTAA (defensiv, ungehebelt)",
   "name": "1xGTAA",
   "key": "1xgtaa",
-  "updated": "2026-12-20T11:54:41.409555+01:00",
+  "updated": "2026-12-21T14:09:09.554048+01:00",
   "rebalance": "cooldown",
   "rebalanceLabel": "Cooldown-Modell (taeglich, 10-Handelstage-Freeze)",
   "asOf": "2026-12-18",
   "needsRetry": false,
-  "refreshLater": false,
-  "dataWarnings": [],
+  "refreshLater": true,
+  "dataWarnings": [
+    "EMU Val: Xetra-Schluss 18.12.2026 noch nicht bei Yahoo (letzter 17.12.2026) – späterer Lauf rechnet nach"
+  ],
   "changedToday": false,
   "changeType": null,
   "cooldown": 9,
@@ -42,9 +44,9 @@
       "leverage": 1
     },
     "EMU_VALUE": {
-      "momentum": -0.098897,
+      "momentum": -0.169258,
       "trend": false,
-      "rankValue": -0.037315,
+      "rankValue": -0.038929,
       "display": "EMU Value",
       "leverage": 1
     },
@@ -70,7 +72,7 @@
       "leverage": 1
     },
     "CASH_USD": {
-      "momentum": 0.068507,
+      "momentum": 0.068506,
       "trend": true,
       "rankValue": 0.01111,
       "display": "Geldmarkt",
@@ -94,7 +96,7 @@
       ],
       [
         "Geldm.",
-        0.068507,
+        0.068506,
         0.01111,
         0.6
       ],
@@ -112,8 +114,8 @@
       ],
       [
         "EMU Val",
-        -0.098897,
-        -0.037315,
+        -0.169258,
+        -0.038929,
         0.0
       ],
       [
@@ -752,7 +754,7 @@
       "fresh": true
     },
     "EMU_VALUE": {
-      "last": "2026-12-18",
+      "last": "2026-12-17",
       "fresh": true
     },
     "BONDS_7_10": {
@@ -772,7 +774,7 @@
       "fresh": true
     },
     "EURUSD=X": {
-      "last": "2026-12-19",
+      "last": "2026-12-18",
       "fresh": true
     }
   },
