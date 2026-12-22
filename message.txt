@@ -1,18 +1,18 @@
 📊 1xGTAA (defensiv, ungehebelt)
 •  60%  Geldmarkt
 •  40%  Cash → Geldmarkt-ETF XEON (Fallback)
-Cooldown: 8 Handelstage gesperrt
+Cooldown: 7 Handelstage gesperrt
 
-Signale (1x-USD, Stand 21.12.):
+Signale (1x-USD, Stand 22.12.):
 ```
 Asset     MoM  SMA Ziel
-Rohstoff +18%  -5%    –
-Geldm.    +7%  +1%  60%
-Nasdaq    +3%  -8%    –
+Rohstoff +23%  -5%    –
+Geldm.    +5%  +1%  60%
+Nasdaq    +4%  -8%    –
+EMU Val   -1%  -5%    –
 UST 7-10  -2%   0%    –
-EMU Val   -8%  -4%    –
-EM Small -16%  -9%    –
-Gold     -47% -11%    –
+EM Small -15%  -9%    –
+Gold     -41% -12%    –
 ```
 MoM = Summe 1/3/6/12 M · SMA = SMA10/SMA160
 ok = qualifiziert, – = raus
