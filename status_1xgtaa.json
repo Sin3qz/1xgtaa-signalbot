@@ -2,16 +2,23 @@
   "strategy": "1xGTAA (defensiv, ungehebelt)",
   "name": "1xGTAA",
   "key": "1xgtaa",
-  "updated": "2026-12-23T00:33:19.192020+01:00",
+  "updated": "2026-12-24T00:30:51.867552+01:00",
   "rebalance": "cooldown",
   "rebalanceLabel": "Cooldown-Modell (taeglich, 10-Handelstage-Freeze)",
-  "asOf": "2026-12-22",
+  "asOf": "2026-12-23",
   "needsRetry": false,
   "refreshLater": false,
-  "dataWarnings": [],
+  "dataWarnings": [
+    "EM Small (EEMS): 1 fehlende Handelstage (zuletzt 22.12.2026)",
+    "Geldm. (BIL): 1 fehlende Handelstage (zuletzt 22.12.2026)",
+    "Gold (GLD): 1 fehlende Handelstage (zuletzt 22.12.2026)",
+    "Nasdaq (QQQ): 1 fehlende Handelstage (zuletzt 22.12.2026)",
+    "Rohstoff (DBC): 1 fehlende Handelstage (zuletzt 22.12.2026)",
+    "UST 7-10 (IEF): 1 fehlende Handelstage (zuletzt 22.12.2026)"
+  ],
   "changedToday": false,
   "changeType": null,
-  "cooldown": 7,
+  "cooldown": 6,
   "late": false,
   "pendingTrade": null,
   "since": "2026-12-17",
@@ -28,51 +35,51 @@
   ],
   "signals": {
     "NASDAQ100": {
-      "momentum": 0.041978,
+      "momentum": 0.004976,
       "trend": false,
-      "rankValue": -0.075133,
+      "rankValue": -0.070312,
       "display": "Nasdaq 100",
       "leverage": 1
     },
     "EM_SMALLCAP": {
-      "momentum": -0.149875,
+      "momentum": -0.182708,
       "trend": false,
-      "rankValue": -0.090853,
+      "rankValue": -0.090102,
       "display": "EM Small Caps",
       "leverage": 1
     },
     "EMU_VALUE": {
-      "momentum": -0.009735,
+      "momentum": 0.010856,
       "trend": false,
-      "rankValue": -0.046203,
+      "rankValue": -0.046653,
       "display": "EMU Value",
       "leverage": 1
     },
     "BONDS_7_10": {
-      "momentum": -0.019035,
+      "momentum": -0.013278,
       "trend": true,
-      "rankValue": 0.003551,
+      "rankValue": 0.003432,
       "display": "US-Treasury 7-10y",
       "leverage": 1
     },
     "GOLD": {
-      "momentum": -0.412585,
+      "momentum": -0.450969,
       "trend": false,
-      "rankValue": -0.115706,
+      "rankValue": -0.119477,
       "display": "Gold",
       "leverage": 1
     },
     "COMMODITIES": {
-      "momentum": 0.227703,
+      "momentum": 0.160408,
       "trend": false,
-      "rankValue": -0.051454,
+      "rankValue": -0.055935,
       "display": "Rohstoffe (breit)",
       "leverage": 1
     },
     "CASH_USD": {
-      "momentum": 0.054343,
+      "momentum": 0.054233,
       "trend": true,
-      "rankValue": 0.010784,
+      "rankValue": 0.010759,
       "display": "Geldmarkt",
       "leverage": 1
     }
@@ -88,44 +95,44 @@
     "rows": [
       [
         "Rohstoff",
-        0.227703,
-        -0.051454,
+        0.160408,
+        -0.055935,
         0.0
       ],
       [
         "Geldm.",
-        0.054343,
-        0.010784,
+        0.054233,
+        0.010759,
         0.6
       ],
       [
-        "Nasdaq",
-        0.041978,
-        -0.075133,
+        "EMU Val",
+        0.010856,
+        -0.046653,
         0.0
       ],
       [
-        "EMU Val",
-        -0.009735,
-        -0.046203,
+        "Nasdaq",
+        0.004976,
+        -0.070312,
         0.0
       ],
       [
         "UST 7-10",
-        -0.019035,
-        0.003551,
+        -0.013278,
+        0.003432,
         0.0
       ],
       [
         "EM Small",
-        -0.149875,
-        -0.090853,
+        -0.182708,
+        -0.090102,
         0.0
       ],
       [
         "Gold",
-        -0.412585,
-        -0.115706,
+        -0.450969,
+        -0.119477,
         0.0
       ]
     ],
@@ -140,11 +147,6 @@
     "span": "letzte 120 Handelstage (tägliche Entscheidung)",
     "what": "welches gehaltene Asset auf Platz 1 lag (höchstes Momentum)",
     "items": [
-      {
-        "date": "2026-07-06",
-        "lead": "NASDAQ100",
-        "allocation": "EMU_VALUE:0.6|NASDAQ100:0.4"
-      },
       {
         "date": "2026-07-07",
         "lead": "NASDAQ100",
@@ -739,40 +741,45 @@
         "date": "2026-12-22",
         "lead": "CASH_USD",
         "allocation": "CASH_USD:0.6"
+      },
+      {
+        "date": "2026-12-23",
+        "lead": "CASH_USD",
+        "allocation": "CASH_USD:0.6"
       }
     ]
   },
   "freshness": {
     "NASDAQ100": {
-      "last": "2026-12-22",
+      "last": "2026-12-23",
       "fresh": true
     },
     "EM_SMALLCAP": {
-      "last": "2026-12-22",
+      "last": "2026-12-23",
       "fresh": true
     },
     "EMU_VALUE": {
-      "last": "2026-12-22",
+      "last": "2026-12-23",
       "fresh": true
     },
     "BONDS_7_10": {
-      "last": "2026-12-22",
+      "last": "2026-12-23",
       "fresh": true
     },
     "GOLD": {
-      "last": "2026-12-22",
+      "last": "2026-12-23",
       "fresh": true
     },
     "COMMODITIES": {
-      "last": "2026-12-22",
+      "last": "2026-12-23",
       "fresh": true
     },
     "CASH_USD": {
-      "last": "2026-12-22",
+      "last": "2026-12-23",
       "fresh": true
     },
     "EURUSD=X": {
-      "last": "2026-12-22",
+      "last": "2026-12-23",
       "fresh": true
     }
   },
@@ -787,10 +794,6 @@
     "EURUSD=X": "2003-12-01"
   },
   "history": [
-    {
-      "date": "2025-05-21",
-      "allocation": "EMU_VALUE:0.4|GOLD:0.6"
-    },
     {
       "date": "2025-05-22",
       "allocation": "EMU_VALUE:0.4|GOLD:0.6"
@@ -2385,6 +2388,10 @@
     },
     {
       "date": "2026-12-22",
+      "allocation": "CASH_USD:0.6"
+    },
+    {
+      "date": "2026-12-23",
       "allocation": "CASH_USD:0.6"
     }
   ]
