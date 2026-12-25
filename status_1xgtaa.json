@@ -2,7 +2,7 @@
   "strategy": "1xGTAA (defensiv, ungehebelt)",
   "name": "1xGTAA",
   "key": "1xgtaa",
-  "updated": "2026-12-25T00:15:23.046767+01:00",
+  "updated": "2026-12-26T00:12:23.721308+01:00",
   "rebalance": "cooldown",
   "rebalanceLabel": "Cooldown-Modell (taeglich, 10-Handelstage-Freeze)",
   "asOf": "2026-12-24",
@@ -35,9 +35,9 @@
       "leverage": 1
     },
     "EM_SMALLCAP": {
-      "momentum": -0.183792,
+      "momentum": -0.183957,
       "trend": false,
-      "rankValue": -0.089005,
+      "rankValue": -0.089009,
       "display": "EM Small Caps",
       "leverage": 1
     },
@@ -118,8 +118,8 @@
       ],
       [
         "EM Small",
-        -0.183792,
-        -0.089005,
+        -0.183957,
+        -0.089009,
         0.0
       ],
       [
@@ -772,7 +772,7 @@
       "fresh": true
     },
     "EURUSD=X": {
-      "last": "2026-12-24",
+      "last": "2026-12-25",
       "fresh": true
     }
   },
