@@ -2,7 +2,7 @@
   "strategy": "1xGTAA (defensiv, ungehebelt)",
   "name": "1xGTAA",
   "key": "1xgtaa",
-  "updated": "2026-12-26T00:12:23.721308+01:00",
+  "updated": "2026-12-27T12:52:54.757578+01:00",
   "rebalance": "cooldown",
   "rebalanceLabel": "Cooldown-Modell (taeglich, 10-Handelstage-Freeze)",
   "asOf": "2026-12-24",
@@ -772,7 +772,7 @@
       "fresh": true
     },
     "EURUSD=X": {
-      "last": "2026-12-25",
+      "last": "2026-12-24",
       "fresh": true
     }
   },
