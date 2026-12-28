@@ -2,7 +2,7 @@
   "strategy": "1xGTAA (defensiv, ungehebelt)",
   "name": "1xGTAA",
   "key": "1xgtaa",
-  "updated": "2026-12-27T12:52:54.757578+01:00",
+  "updated": "2026-12-28T15:29:32.475824+01:00",
   "rebalance": "cooldown",
   "rebalanceLabel": "Cooldown-Modell (taeglich, 10-Handelstage-Freeze)",
   "asOf": "2026-12-24",
@@ -49,7 +49,7 @@
       "leverage": 1
     },
     "BONDS_7_10": {
-      "momentum": -0.019757,
+      "momentum": -0.019756,
       "trend": true,
       "rankValue": 0.00307,
       "display": "US-Treasury 7-10y",
@@ -112,7 +112,7 @@
       ],
       [
         "UST 7-10",
-        -0.019757,
+        -0.019756,
         0.00307,
         0.0
       ],
