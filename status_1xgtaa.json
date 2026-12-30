@@ -6,9 +6,11 @@
   "rebalance": "cooldown",
   "rebalanceLabel": "Cooldown-Modell (taeglich, 10-Handelstage-Freeze)",
   "asOf": "2026-12-28",
-  "needsRetry": false,
+  "needsRetry": true,
   "refreshLater": false,
-  "dataWarnings": [],
+  "dataWarnings": [
+    "Lauf fehlgeschlagen (30.12.2026): Konnte QQQ nicht laden (module 'yahooquery' has no attribute 'Ticker'). — letzter gültiger Stand angezeigt, Retry läuft"
+  ],
   "changedToday": false,
   "changeType": null,
   "cooldown": 4,
@@ -2387,5 +2389,8 @@
       "date": "2026-12-28",
       "allocation": "CASH_USD:0.6"
     }
-  ]
+  ],
+  "lastError": "Konnte QQQ nicht laden (module 'yahooquery' has no attribute 'Ticker').",
+  "lastErrorAt": "2026-12-30T01:56:10.480964+01:00",
+  "monthlyNotifyToday": false
 }
