@@ -16,6 +16,16 @@ verifizierten v6-Backtest geprueft (0 Abweichung auf 5517 Handelstagen).
 - **ntfy (Handy-Push):** nur bei tatsächlichem Handel. Täglich läuft eine Discord-Statusmeldung.
 
 
+## Logikkorrektur 30.12.2026: Sperre nur nach echtem Handel
+Geldmarkt-Baustein und leere Plätze liegen beide im Euro-Geldmarkt-ETF XEON. Ein Wechsel **nur** zwischen beiden ist kein
+Handel: Der Platz des Geldmarkt-Bausteins zählt jetzt als Cash (`CFG["mm_as_cash"]`), daher keine Meldung und **kein
+Cooldown**. Bisher startete ein solcher Schein-Wechsel die 10-Tage-Sperre (zuletzt 17.12.2026, Cash → 60 % Geldmarkt-Baustein;
+gehalten blieb 100 % XEON). Live-Historie seit 06/2023: nur dieser Fall ändert sich (17.–29.12.2026 jetzt Cash, Sperre 0).
+Backtest mit diesem Bot-Code (Ersatzreihen 1997–2026, EUR, 0,1 % je Seite): Sharpe der Nachbarschaft +0,009 / +0,002 /
++0,018 (ab 1997 / 2008 / 2014), nicht signifikant – die Änderung folgt der Logik der Sperre, nicht der Statistik
+(Dashboard-Repo `studien/1xgtaa_mm_sperre/`). Ein gespeicherter Meldezustand mit Geldmarkt-Baustein wird beim Vergleich
+genauso behandelt (keine Nachmeldung).
+
 ## Änderungen 29.09.2026 (Strategie-Parameter unverändert)
 - ntfy nur bei tatsächlichem Handel, jetzt über den Vergleich mit der zuletzt gemeldeten Allokation
   (`notify_state_1xgtaa.json`): keine doppelten Meldungen an Wochenenden/Feiertagen oder bei Retries, kein verpasster

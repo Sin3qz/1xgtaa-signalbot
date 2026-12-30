@@ -29,6 +29,10 @@
 #  Momentum: 3/6/12 gewinnt auf den Ersatzindizes, 1/3/6/12 auf den echten ETFs (Gleichstand); bei Gleichstand entscheidet
 #  die schwaechste Marktphase -> 1/3/6/12. Cooldown 10 als einziger Wert im Plateau (Sharpe 0,906; 15: 0,877; 8: 0,847).
 #  Kuenftige Aenderungen muessen statistisch besser sein.
+#  Logikkorrektur 30.12.2026: Geldmarkt-Baustein und leere Plaetze liegen beide in XEON. Ein Wechsel nur zwischen
+#  beiden ist kein Handel und startet deshalb keine Sperre mehr (CFG['mm_as_cash']); vorher startete er die 10-Tage-
+#  Sperre (zuletzt 17.12.2026). Backtest (Bot-Code, Ersatzreihen 1997-2026, EUR, 0,1 %): Sharpe Nachbarschaft +0,009 /
+#  +0,002 / +0,018 (ab 1997 / 2008 / 2014), nicht signifikant; Aenderung folgt der Logik, nicht der Statistik.
 #  Kein Look-Ahead.
 #  Verifiziert (v6-Engine, SMA8/150, 40/60, Slot-Cash-Fallback): CAGR 16.0 / Sortino 1.25 / MaxDD -18.2.
 #  Single Source of Truth (B4/B11): Anzeigen leiten sich aus diesen Werten ab.
@@ -72,6 +76,7 @@ ASSETS = {
 CFG = dict(mode="gtaa", rebalance="cooldown", cooldown_days=10,
            S=10, L=160, N=2, lookbacks=(1,3,6,12), trend_mode="smax",
            weights=[0.4, 0.6], fallback="slotgate", try_count=3,     # 40/60, Cash-Fallback 40/0 o. 0/60
+           mm_as_cash="CASH_USD",   # Geldmarkt-Platz = Cash (beides XEON): Wechsel nur dazwischen = kein Handel, keine Sperre (ab 30.12.2026)
            prev=dict(until="2026-11-26", S=8, L=150, lookbacks=(1,3,6,12)))   # bis einschl. 26.11.2026 die alten Werte (Zustaende identisch)
 
 
