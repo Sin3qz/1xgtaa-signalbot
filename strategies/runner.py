@@ -18,6 +18,7 @@ import numpy as np
 import pandas as pd
 
 from . import common as U
+from . import yahoo_compat as YC
 from .constants import (STRAT_NAME, STRAT_KEY, ASSETS, CFG, REBALANCE_LABEL, INFO_FOOTER, MIN_ROWS, cfg_for)
 from . import gtaa_botcore as B
 
@@ -56,8 +57,7 @@ def _quote_fill(ticker, s):
     Fehlt der Tag in der Historie, ihn von dort ergaenzen – nur bei geschlossenem Markt, fuer einen Tag nach dem
     letzten Historien-Tag und hoechstens bis gestern (Berlin; wie fetch_close)."""
     try:
-        import yahooquery as yq
-        q = (yq.Ticker(ticker).price or {}).get(ticker) or {}
+        q = (YC.price(ticker) or {}).get(ticker) or {}
         if not isinstance(q, dict) or q.get("marketState") == "REGULAR":
             return s
         px, t = float(q.get("regularMarketPrice") or 0), q.get("regularMarketTime")
@@ -280,7 +280,7 @@ def run_strategy(closes=None, raw=None, write_files=True):
         "strategy": STRAT_NAME, "name": "1xGTAA", "key": STRAT_KEY,
         "updated": pd.Timestamp.now(tz=U.TZ).isoformat(),
         "rebalance": CFG["rebalance"], "rebalanceLabel": REBALANCE_LABEL,
-        "asOf": idx[i].date().isoformat(), "needsRetry": bool(stale), "refreshLater": bool(refresh_later), "dataWarnings": warns,
+        "asOf": idx[i].date().isoformat(), "needsRetry": bool(stale), "refreshLater": bool(refresh_later), "dataWarnings": warns + [f"Yahoo: {n}" for n in YC.NOTES],
         "changedToday": signal is not None, "changeType": signal, "cooldown": int(cds[-1]), "late": bool(late),
         "pendingTrade": pending.isoformat() if pending else None,
         "since": change_date.isoformat(), "nextRebalance": None,
