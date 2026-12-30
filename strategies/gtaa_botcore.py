@@ -106,6 +106,14 @@ def _sig(alloc):
     return "|".join(f"{a}:{round(w, 4)}" for a, w in sorted(alloc.items()))
 
 
+def held_as_traded(alloc, cfg):
+    """Allokation so, wie sie tatsaechlich gehandelt wird. cfg['mm_as_cash'] = Geldmarkt-Baustein, der im selben
+    Produkt liegt wie Cash (1xGTAA: beides XEON): sein Platz zaehlt als Cash. Ein Wechsel nur zwischen
+    Geldmarkt-Baustein und Cash ist damit keine Aenderung -> kein Handel, keine Meldung, keine Sperre."""
+    mm = cfg.get("mm_as_cash")
+    return {a: w for a, w in alloc.items() if a != mm} if mm else alloc
+
+
 def target_gtaa(assets, trend_row, mom_row, N, weights, cash_fill, fallback="concentrate"):
     """fallback='concentrate' (verifiziert): rangiere NUR qualifizierte Assets, Top-N,
        Tilt auf 100% renormiert (bei 1 Asset -> 100%).
@@ -216,6 +224,7 @@ def compute_series(closes, cfg, live=False):
                 tgt = target_gtaa(assets, trend.iloc[i], mom.iloc[i], cfg["N"],
                                   cfg.get("weights"), cfg.get("cash_fill", False),
                                   cfg.get("fallback", "concentrate"))
+                tgt = held_as_traded(tgt, cfg)
                 if _sig(tgt) != _sig(cur):
                     cur = tgt; cooldown = cfg["cooldown_days"]
         else:  # monatlich
@@ -225,9 +234,9 @@ def compute_series(closes, cfg, live=False):
                                          cfg.get("pick", "flop"), cfg.get("weights"),
                                          cfg.get("fallback", "cash"))
                 else:
-                    cur = target_gtaa(assets, trend.iloc[i], mom.iloc[i], cfg["N"],
-                                      cfg.get("weights"), cfg.get("cash_fill", False),
-                                      cfg.get("fallback", "concentrate"))
+                    cur = held_as_traded(target_gtaa(assets, trend.iloc[i], mom.iloc[i], cfg["N"],
+                                                     cfg.get("weights"), cfg.get("cash_fill", False),
+                                                     cfg.get("fallback", "concentrate")), cfg)
         allocs.append(dict(cur)); cds.append(cooldown)
     return idx, allocs, cds, ind, rebound
 
