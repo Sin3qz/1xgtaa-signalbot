@@ -2391,6 +2391,6 @@
     }
   ],
   "lastError": "Konnte QQQ nicht laden (module 'yahooquery' has no attribute 'Ticker').",
-  "lastErrorAt": "2026-12-30T01:56:10.480964+01:00",
+  "lastErrorAt": "2026-12-30T07:31:38.160018+01:00",
   "monthlyNotifyToday": false
 }
