@@ -2,18 +2,16 @@
   "strategy": "1xGTAA (defensiv, ungehebelt)",
   "name": "1xGTAA",
   "key": "1xgtaa",
-  "updated": "2026-12-29T01:11:14.703726+01:00",
+  "updated": "2026-12-30T12:08:52.472260+01:00",
   "rebalance": "cooldown",
   "rebalanceLabel": "Cooldown-Modell (taeglich, 10-Handelstage-Freeze)",
-  "asOf": "2026-12-28",
-  "needsRetry": true,
+  "asOf": "2026-12-29",
+  "needsRetry": false,
   "refreshLater": false,
-  "dataWarnings": [
-    "Lauf fehlgeschlagen (30.12.2026): Konnte QQQ nicht laden (module 'yahooquery' has no attribute 'Ticker'). — letzter gültiger Stand angezeigt, Retry läuft"
-  ],
+  "dataWarnings": [],
   "changedToday": false,
   "changeType": null,
-  "cooldown": 4,
+  "cooldown": 3,
   "late": false,
   "pendingTrade": null,
   "since": "2026-12-17",
@@ -30,51 +28,51 @@
   ],
   "signals": {
     "NASDAQ100": {
-      "momentum": 0.028738,
+      "momentum": -0.039956,
       "trend": false,
-      "rankValue": -0.058558,
+      "rankValue": -0.051997,
       "display": "Nasdaq 100",
       "leverage": 1
     },
     "EM_SMALLCAP": {
-      "momentum": -0.210358,
+      "momentum": -0.245982,
       "trend": false,
-      "rankValue": -0.088039,
+      "rankValue": -0.085667,
       "display": "EM Small Caps",
       "leverage": 1
     },
     "EMU_VALUE": {
-      "momentum": 0.051266,
+      "momentum": 0.011882,
       "trend": false,
-      "rankValue": -0.045301,
+      "rankValue": -0.04362,
       "display": "EMU Value",
       "leverage": 1
     },
     "BONDS_7_10": {
-      "momentum": -0.022237,
+      "momentum": -0.022066,
       "trend": true,
-      "rankValue": 0.002443,
+      "rankValue": 0.001248,
       "display": "US-Treasury 7-10y",
       "leverage": 1
     },
     "GOLD": {
-      "momentum": -0.433178,
+      "momentum": -0.525343,
       "trend": false,
-      "rankValue": -0.121522,
+      "rankValue": -0.122856,
       "display": "Gold",
       "leverage": 1
     },
     "COMMODITIES": {
-      "momentum": 0.120202,
+      "momentum": 0.076959,
       "trend": false,
-      "rankValue": -0.060029,
+      "rankValue": -0.061702,
       "display": "Rohstoffe (breit)",
       "leverage": 1
     },
     "CASH_USD": {
-      "momentum": 0.069303,
+      "momentum": 0.068859,
       "trend": true,
-      "rankValue": 0.011152,
+      "rankValue": 0.011168,
       "display": "Geldmarkt",
       "leverage": 1
     }
@@ -90,44 +88,44 @@
     "rows": [
       [
         "Rohstoff",
-        0.120202,
-        -0.060029,
+        0.076959,
+        -0.061702,
         0.0
       ],
       [
         "Geldm.",
-        0.069303,
-        0.011152,
+        0.068859,
+        0.011168,
         0.6
       ],
       [
         "EMU Val",
-        0.051266,
-        -0.045301,
-        0.0
-      ],
-      [
-        "Nasdaq",
-        0.028738,
-        -0.058558,
+        0.011882,
+        -0.04362,
         0.0
       ],
       [
         "UST 7-10",
-        -0.022237,
-        0.002443,
+        -0.022066,
+        0.001248,
+        0.0
+      ],
+      [
+        "Nasdaq",
+        -0.039956,
+        -0.051997,
         0.0
       ],
       [
         "EM Small",
-        -0.210358,
-        -0.088039,
+        -0.245982,
+        -0.085667,
         0.0
       ],
       [
         "Gold",
-        -0.433178,
-        -0.121522,
+        -0.525343,
+        -0.122856,
         0.0
       ]
     ],
@@ -142,11 +140,6 @@
     "span": "letzte 120 Handelstage (tägliche Entscheidung)",
     "what": "welches gehaltene Asset auf Platz 1 lag (höchstes Momentum)",
     "items": [
-      {
-        "date": "2026-07-09",
-        "lead": "NASDAQ100",
-        "allocation": "EMU_VALUE:0.6|NASDAQ100:0.4"
-      },
       {
         "date": "2026-07-10",
         "lead": "NASDAQ100",
@@ -741,40 +734,45 @@
         "date": "2026-12-28",
         "lead": "CASH_USD",
         "allocation": "CASH_USD:0.6"
+      },
+      {
+        "date": "2026-12-29",
+        "lead": "CASH_USD",
+        "allocation": "CASH_USD:0.6"
       }
     ]
   },
   "freshness": {
     "NASDAQ100": {
-      "last": "2026-12-28",
+      "last": "2026-12-29",
       "fresh": true
     },
     "EM_SMALLCAP": {
-      "last": "2026-12-28",
+      "last": "2026-12-29",
       "fresh": true
     },
     "EMU_VALUE": {
-      "last": "2026-12-28",
+      "last": "2026-12-29",
       "fresh": true
     },
     "BONDS_7_10": {
-      "last": "2026-12-28",
+      "last": "2026-12-29",
       "fresh": true
     },
     "GOLD": {
-      "last": "2026-12-28",
+      "last": "2026-12-29",
       "fresh": true
     },
     "COMMODITIES": {
-      "last": "2026-12-28",
+      "last": "2026-12-29",
       "fresh": true
     },
     "CASH_USD": {
-      "last": "2026-12-28",
+      "last": "2026-12-29",
       "fresh": true
     },
     "EURUSD=X": {
-      "last": "2026-12-28",
+      "last": "2026-12-29",
       "fresh": true
     }
   },
@@ -789,10 +787,6 @@
     "EURUSD=X": "2003-12-01"
   },
   "history": [
-    {
-      "date": "2025-05-27",
-      "allocation": "EMU_VALUE:0.4|GOLD:0.6"
-    },
     {
       "date": "2025-05-28",
       "allocation": "EMU_VALUE:0.4|GOLD:0.6"
@@ -2388,9 +2382,10 @@
     {
       "date": "2026-12-28",
       "allocation": "CASH_USD:0.6"
+    },
+    {
+      "date": "2026-12-29",
+      "allocation": "CASH_USD:0.6"
     }
-  ],
-  "lastError": "Konnte QQQ nicht laden (module 'yahooquery' has no attribute 'Ticker').",
-  "lastErrorAt": "2026-12-30T12:01:59.400918+01:00",
-  "monthlyNotifyToday": false
+  ]
 }
