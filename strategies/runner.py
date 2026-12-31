@@ -158,15 +158,20 @@ def _change_type(prev, cur):
     return "SWITCH"
 
 
+def _shift(c):
+    """Hinweis, wenn der Handel wegen eines deutschen Boersenfeiertags spaeter als am US-Handelstag ist."""
+    return (f" — US-Handelstag {U.de(c['trade_us'])}, deutsche Börsen zu" if c.get("trade_us") and c["trade_us"] != c["trade"] else "")
+
+
 def _messages(c):
     L = []
     if c["signal"]:
         L += [{"BUY": "🟢 BUY — neu investieren", "SELL": "🔴 SELL — raus in Cash",
                "SWITCH": "🔄 UMSCHICHTUNG — neue Allokation"}[c["signal"]],
               (f"(verspätet; Signal: Schluss {U.de(c['change_date'])}, regulär {U.de(c['trade'])} — heute {U.de(c['today'])} handeln)"
-               if c["late"] else f"(Signal: Schluss {U.de(c['change_date'])}, handeln am {U.de(c['trade'])})"), ""]
+               if c["late"] else f"(Signal: Schluss {U.de(c['change_date'])}, handeln am {U.de(c['trade'])}{_shift(c)})"), ""]
     elif c["pending"]:
-        L += [f"⏳ Wechsel erkannt (Signal: Schluss {U.de(c['change_date'])}) — handeln am {U.de(c['pending'])}; "
+        L += [f"⏳ Wechsel erkannt (Signal: Schluss {U.de(c['change_date'])}) — handeln am {U.de(c['pending'])}{_shift(c) if c['pending'] == c['trade'] else ''}; "
               f"ntfy kommt an diesem Handelstag.", ""]
         if c.get("prelim"):
             L += ["⚠️ VORLÄUFIG: der Xetra-Schluss von EMU Value fehlt noch – ein späterer Lauf rechnet nach; "
@@ -246,9 +251,12 @@ def run_strategy(closes=None, raw=None, write_files=True):
     chg = [k for k in range(1, len(sigs)) if sigs[k] != sigs[k - 1]]
     change_date = idx[chg[-1]].date() if chg else idx[0].date()
 
-    # ---- ntfy nur bei tatsaechlichem Handel, nur an NYSE-Handelstagen ----
+    # ---- ntfy nur bei tatsaechlichem Handel, am Handelstag im wikifolio ----
+    # Entschieden wird nach dem US-Kalender (Signal, Sperre); gehandelt am naechsten US-Handelstag, ist dann in
+    # Deutschland kein Handel (Xetra zu), am naechsten Xetra-Tag. Die ntfy-Meldung kommt an diesem Tag.
     today = U.berlin_today()
-    trade_c = U.next_session_after(change_date)            # regulaerer Handelstag des juengsten Wechsels
+    trade_us = U.next_session_after(change_date)           # regulaerer (US-)Handelstag des juengsten Wechsels
+    trade_c = U.wf_trade_day(trade_us)                      # Handelstag im wikifolio
     state = U.load_json(NOTIFY_FILE)
     signal, late, pending = None, False, None
     if state.get("lastSignature"):
@@ -264,16 +272,16 @@ def run_strategy(closes=None, raw=None, write_files=True):
                 U.save_json(NOTIFY_FILE, state)
     if state["lastSignature"] != cur and not stale:
         # Fehlt der Xetra-Schluss (EMU Value), ist der Wechsel vorlaeufig: erst nach dem Nachrechnen melden
-        if U.ntfy_allowed(today) and today >= trade_c and not refresh_later:
+        if U.is_wf_day(today) and today >= trade_c and not refresh_later:
             signal = _change_type(state["lastSignature"], cur)
             late = today > trade_c
             state.update(lastSignature=cur, since=change_date.isoformat(), sentOn=today.isoformat())
             PENDING_STATE.clear(); PENDING_STATE.update(state)
         else:                                               # Wochenende/Feiertag -> ntfy am naechsten Handelstag
-            pending = trade_c if (trade_c and trade_c >= today) else U.next_session_after(today)
+            pending = trade_c if (trade_c and trade_c >= today) else U.wf_trade_day(U.next_session_after(today))
 
     ctx = dict(signal=signal, alloc=allocs[-1], cd=int(cds[-1]), ind=ind, i=i, asof=idx[i].date(),
-               change_date=change_date, trade=trade_c, late=late, today=today, pending=pending, stale=stale, warns=warns, prelim=refresh_later,
+               change_date=change_date, trade=trade_c, trade_us=trade_us, late=late, today=today, pending=pending, stale=stale, warns=warns, prelim=refresh_later,
                no_new_day=(not stale) and idx[i].date() < U.berlin_yesterday())
     ntfy_text, disc_text = _messages(ctx)
 
